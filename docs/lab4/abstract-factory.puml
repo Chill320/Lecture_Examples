@@ -1,0 +1,44 @@
+@startuml
+title Abstract Factory — семейства оснащения героя
+skinparam classAttributeIconSize 0
+class App
+class Hero {
+  +Run()
+  +Hit()
+}
+abstract class HeroFactory {
+  +CreateWeapon(): Weapon
+  +CreateMovement(): Movement
+}
+abstract class Weapon {
+  +Hit()
+}
+abstract class Movement {
+  +Move()
+}
+class VoinFactory
+class ElfFactory
+class StrikeHeroFactory
+class Sword
+class Arbalet
+class RunMovement
+class FlyMovement
+App ..> Hero : создаёт
+App ..> HeroFactory : выбирает
+Hero ..> HeroFactory : конструктор
+Hero --> Weapon
+Hero --> Movement
+HeroFactory <|-- VoinFactory
+HeroFactory <|-- ElfFactory
+HeroFactory <|-- StrikeHeroFactory
+Weapon <|-- Sword
+Weapon <|-- Arbalet
+Movement <|-- RunMovement
+Movement <|-- FlyMovement
+VoinFactory ..> Sword : создаёт
+VoinFactory ..> RunMovement : создаёт
+ElfFactory ..> Arbalet : создаёт
+ElfFactory ..> FlyMovement : создаёт
+StrikeHeroFactory ..> Arbalet : создаёт
+StrikeHeroFactory ..> RunMovement : создаёт
+@enduml
