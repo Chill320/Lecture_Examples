@@ -2,6 +2,8 @@ namespace LogHub;
 
 public sealed class SeverityFilter(string minimum)
 {
+    public SeverityFilter(IConfigService config) : this(config.GetValue("minSeverity")) { }
+
     private readonly int _minimum = Rank(minimum);
 
     public bool Allows(LogEntry entry) => Rank(entry.Severity) >= _minimum;

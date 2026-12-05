@@ -55,5 +55,5 @@ public sealed class SqliteSink : ILogSink, IDisposable
 public sealed class SqliteSinkFactory : ILogSinkFactory
 {
     public string Name => "sqlite";
-    public ILogSink Create(ProcessingOptions options) => new SqliteSink(options.Get("path", "loghub.sqlite"));
+    public ILogSink Create(ProcessingOptions options) => CompositionRoot.CreateSqliteSink(options);
 }

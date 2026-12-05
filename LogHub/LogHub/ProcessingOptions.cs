@@ -10,6 +10,7 @@ public sealed class ProcessingOptions
     public string MinimumSeverity => _values["minSeverity"];
     public string Format => _values["format"];
     public string Source => Get("source", "pipe");
+    internal IReadOnlyDictionary<string, string> Values => _values;
 
     public string Get(string name, string fallback) => _values.GetValueOrDefault(name, fallback);
 

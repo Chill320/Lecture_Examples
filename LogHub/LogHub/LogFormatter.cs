@@ -2,6 +2,8 @@ namespace LogHub;
 
 public sealed class LogFormatter(string format)
 {
+    public LogFormatter(IConfigService config) : this(config.GetValue("format")) { }
+
     public string Format(LogEntry entry) => format switch
     {
         "plain" => $"{entry.Timestamp:yyyy-MM-dd HH:mm:ss} [{entry.Severity}] {entry.Message}",

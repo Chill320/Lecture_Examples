@@ -18,5 +18,5 @@ public sealed class LegacyDatabaseSink : ILogSink, IDisposable
 public sealed class LegacyDatabaseSinkFactory : ILogSinkFactory
 {
     public string Name => "database";
-    public ILogSink Create(ProcessingOptions options) => new LegacyDatabaseSink(options.Get("connection", "local"));
+    public ILogSink Create(ProcessingOptions options) => CompositionRoot.CreateLegacyDatabaseSink(options);
 }

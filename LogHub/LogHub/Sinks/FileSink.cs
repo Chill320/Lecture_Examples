@@ -11,5 +11,5 @@ public sealed class FileSink(string path) : ILogSink, IDisposable
 public sealed class FileSinkFactory : ILogSinkFactory
 {
     public string Name => "file";
-    public ILogSink Create(ProcessingOptions options) => new FileSink($"logs-{DateTime.Now:yyyyMMdd}.txt");
+    public ILogSink Create(ProcessingOptions options) => CompositionRoot.CreateFileSink(options);
 }

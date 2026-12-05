@@ -1,3 +1,5 @@
+using Microsoft.Extensions.DependencyInjection;
+
 namespace LogHub;
 
 public static class Program
@@ -13,21 +15,9 @@ public static class Program
         }
 
         var options = ProcessingOptions.Load(args.Length == 2 ? args[1] : "loghub.config");
-        ILogParser parser = options.Source switch
-        {
-            "w3c" => new W3cLogParser(),
-            "pipe" => new PipeLogParser(),
-            _ => throw new NotSupportedException($"Формат источника '{options.Source}' не поддерживается"),
-        };
-
-        var sink = SinkRegistry.Discover(typeof(Program).Assembly).Open(options);
-        ProcessingCounts counts;
-        using (sink as IDisposable)
-        {
-            var processor = new LogProcessor(parser, new SeverityFilter(options.MinimumSeverity),
-                new LogFormatter(options.Format), sink);
-            counts = processor.Process(File.ReadLines(args[0]));
-        }
+        using var provider = CompositionRoot.Build(options);
+        var processor = provider.GetRequiredService<LogProcessor>();
+        var counts = processor.Process(File.ReadLines(args[0]));
         Console.WriteLine($"Записано: {counts.Written}, пропущено: {counts.Skipped}");
         return 0;
     }

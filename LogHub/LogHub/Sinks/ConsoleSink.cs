@@ -20,5 +20,5 @@ public sealed class ConsoleSink : ILogSink
 public sealed class ConsoleSinkFactory : ILogSinkFactory
 {
     public string Name => "console";
-    public ILogSink Create(ProcessingOptions options) => new ConsoleSink();
+    public ILogSink Create(ProcessingOptions options) => CompositionRoot.CreateConsoleSink();
 }
