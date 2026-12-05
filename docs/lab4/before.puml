@@ -1,0 +1,49 @@
+@startuml
+title До рефакторинга
+skinparam classAttributeIconSize 0
+class LogProcessingModule {
+  -_configPath : string
+  -_config : Dictionary
+  -_written : int
+  -_skipped : int
+  +Run(logPath)
+  -LoadConfig()
+  -OpenSinks()
+  -ParseLine(line) : LogRecord
+  -Format(record) : string
+  -Write(record)
+  -SeverityToInt(severity) : int
+}
+class LogRecord {
+  +Date : DateTime
+  +Severity : string
+  +Message : string
+}
+class FakeDbConnection {
+  +Open()
+  +Execute(sql, date, severity, text)
+  +Close()
+}
+interface ILogSink {
+  +Write(text)
+  +Flush()
+  +BeginTransaction()
+  +Commit()
+  +Rollback()
+  +Rotate()
+  +GetFileSize() : long
+  +SetConsoleColor(color)
+}
+class File <<.NET>>
+class StreamWriter <<.NET>>
+class Console <<.NET>>
+LogProcessingModule ..> LogRecord : разбирает и форматирует
+LogProcessingModule --> FakeDbConnection : поле соединения
+LogProcessingModule --> StreamWriter : поле потока
+LogProcessingModule ..> File : настройки и строки
+LogProcessingModule ..> Console : запись и итог
+note right of ILogSink
+  Объявлен в исходнике.
+  Модуль к нему не обращается.
+end note
+@enduml

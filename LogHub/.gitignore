@@ -1,0 +1,6 @@
+loghub.sqlite
+loghub.sqlite-wal
+loghub.sqlite-shm
+logs-*.txt
+loghub.config
+!samples/*.log

@@ -1,0 +1,65 @@
+#Software: LogHub test fixture
+#Version: 1.0
+#Date: 2026-11-30 10:00:00
+#Fields: date time cs-method cs-uri-stem sc-status time-taken
+2026-11-30 10:00:00 POST /health 200 2
+2026-11-30 10:00:01 GET /api/logs 200 3
+2026-11-30 10:00:02 GET /images/site.png 204 4
+2026-11-30 10:00:03 GET /health
+2026-11-30 10:00:03 GET /api/status 301 5
+2026-11-30 10:00:04 GET /docs 404 6
+2026-11-30 10:00:05 POST /metrics 500 7
+2026-11-30 10:00:06 GET /health 503 8
+2026-11-30 10:00:07 GET /api/logs 200 9
+2026-11-30 10:00:08 GET /images/site.png 200 10
+2026-11-30 10:00:09 GET /api/status 204 11
+2026-11-30 10:00:10 POST /docs 301 12
+2026-11-30 10:00:11 GET /metrics 404 13
+2026-11-30 10:00:12 GET /health 500 2
+2026-11-30 10:00:13 GET /api/logs 503 3
+2026-11-30 10:00:14 GET /images/site.png 200 4
+2026-11-30 10:00:09 GET /health 99 2
+2026-11-30 10:00:15 POST /api/status 200 5
+2026-11-30 10:00:16 GET /docs 204 6
+2026-11-30 10:00:17 GET /metrics 301 7
+2026-11-30 10:00:18 GET /health 404 8
+2026-11-30 10:00:19 GET /api/logs 500 9
+2026-11-30 10:00:20 POST /images/site.png 503 10
+2026-11-30 10:00:21 GET /api/status 200 11
+2026-11-30 10:00:22 GET /docs 200 12
+2026-11-30 10:00:23 GET /metrics 204 13
+2026-11-30 10:00:24 GET /health 301 2
+2026-11-30 10:00:25 POST /api/logs 404 3
+2026-11-30 10:00:26 GET /images/site.png 500 4
+2026-11-30 10:00:27 GET /api/status 503 5
+#Fields: sc-status cs-uri-stem time cs-method date c-ip cs-uri-query
+200 /docs 10:00:28 GET 2026-11-30 192.0.2.1 page=2
+200 /metrics 10:00:29 GET 2026-11-30 192.0.2.2 -
+204 /health 10:00:30 POST 2026-11-30 192.0.2.3 -
+301 /api/logs 10:00:31 GET 2026-11-30 192.0.2.4 -
+404 /gone 10:72:32 GET 2026-11-30 192.0.2.11 -
+404 /images/site.png 10:00:32 GET 2026-11-30 192.0.2.5 -
+500 /api/status 10:00:33 GET 2026-11-30 192.0.2.6 -
+503 /docs 10:00:34 GET 2026-11-30 192.0.2.7 -
+200 /metrics 10:00:35 POST 2026-11-30 192.0.2.8 page=2
+200 /health 10:00:36 GET 2026-11-30 192.0.2.9 -
+204 /api/logs 10:00:37 GET 2026-11-30 192.0.2.10 -
+301 /images/site.png 10:00:38 GET 2026-11-30 192.0.2.11 -
+broken record
+404 /api/status 10:00:39 GET 2026-11-30 192.0.2.12 -
+500 /docs 10:00:40 POST 2026-11-30 192.0.2.13 -
+503 /metrics 10:00:41 GET 2026-11-30 192.0.2.14 -
+200 /health 10:00:42 GET 2026-11-30 192.0.2.1 page=2
+200 /api/logs 10:00:43 GET 2026-11-30 192.0.2.2 -
+204 /images/site.png 10:00:44 GET 2026-11-30 192.0.2.3 -
+301 /api/status 10:00:45 POST 2026-11-30 192.0.2.4 -
+404 /docs 10:00:46 GET 2026-11-30 192.0.2.5 -
+500 /metrics 10:00:47 GET 2026-11-30 192.0.2.6 -
+503 /health 10:00:48 GET 2026-11-30 192.0.2.7 -
+200 /api/logs 10:00:49 GET 2026-11-30 192.0.2.8 page=2
+200 /images/site.png 10:00:50 POST 2026-11-30 192.0.2.9 -
+204 /api/status 10:00:51 GET 2026-11-30 192.0.2.10 -
+301 /docs 10:00:52 GET 2026-11-30 192.0.2.11 -
+404 /metrics 10:00:53 GET 2026-11-30 192.0.2.12 -
+500 /health 10:00:54 GET 2026-11-30 192.0.2.13 -
+503 /api/logs 10:00:55 POST 2026-11-30 192.0.2.14 -
