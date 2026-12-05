@@ -4,18 +4,24 @@ namespace LogHub;
 
 internal static class CompositionRoot
 {
+    private static readonly IReadOnlyDictionary<string, Func<string, ILogImporter>> Importers =
+        new Dictionary<string, Func<string, ILogImporter>>(StringComparer.Ordinal)
+        {
+            ["w3c"] = path => new W3cLogImporter(path),
+            ["pipe"] = path => new PipeLogImporter(path),
+            ["memory"] = text => new InMemoryLogImporter(text),
+        };
+
+    public static ILogImporter CreateImporter(string source, string input) =>
+        Importers.TryGetValue(source, out var factory)
+            ? factory(input)
+            : throw new NotSupportedException($"Формат источника '{source}' не поддерживается");
+
     public static ServiceProvider Build(ProcessingOptions options)
     {
-        var parserType = options.Source switch
-        {
-            "w3c" => typeof(W3cLogParser),
-            "pipe" => typeof(PipeLogParser),
-            _ => throw new NotSupportedException($"Формат источника '{options.Source}' не поддерживается"),
-        };
         var registry = SinkRegistry.Discover(typeof(CompositionRoot).Assembly);
         var services = new ServiceCollection();
         services.AddSingleton<IConfigService>(_ => new ConfigService(options.Values));
-        services.AddSingleton(typeof(ILogParser), parserType);
         services.AddSingleton<ILogSink>(_ => registry.Open(options));
         services.AddSingleton<SeverityFilter>();
         services.AddSingleton<LogFormatter>();
