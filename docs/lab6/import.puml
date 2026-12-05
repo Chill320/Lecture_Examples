@@ -1,0 +1,38 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+title LogHub — импорт записей
+interface ILogImporter {
+  +Import() : IEnumerable<ParsedLine>
+}
+abstract class LogImportTemplate {
+  +Import() : IEnumerable<ParsedLine>
+  #Open() : TextReader
+  #Read(source) : IEnumerable<string>
+  #Parse(lines) : IEnumerable<ParsedLine>
+  #Validate(entry) : bool
+  #Close(source)
+}
+class W3cLogImporter
+class PipeLogImporter {
+  #Validate(entry) : bool
+}
+class InMemoryLogImporter
+class W3cLogParser
+class PipeLogParser
+class LogProcessor {
+  +Process(importer) : ProcessingCounts
+}
+class CompositionRoot
+interface ILogSink
+ILogImporter <|.. LogImportTemplate
+LogImportTemplate <|-- W3cLogImporter
+LogImportTemplate <|-- PipeLogImporter
+LogImportTemplate <|-- InMemoryLogImporter
+W3cLogImporter ..> W3cLogParser
+PipeLogImporter ..> PipeLogParser
+InMemoryLogImporter ..> PipeLogParser
+CompositionRoot ..> ILogImporter : выбирает
+LogProcessor ..> ILogImporter : принимает
+LogProcessor --> ILogSink : вывод
+@enduml
