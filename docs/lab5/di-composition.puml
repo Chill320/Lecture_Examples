@@ -1,0 +1,55 @@
+@startuml
+!pragma layout smetana
+title LogHub — сервис конфигурации и композиционный корень
+skinparam monochrome true
+skinparam classAttributeIconSize 0
+hide empty members
+
+class Program
+class CompositionRoot
+class ProcessingOptions
+class ServiceProvider <<DI>>
+class SinkRegistry
+class LogProcessor
+class SeverityFilter
+class LogFormatter
+interface ILogParser
+interface ILogSink
+interface IConfigService {
+  +GetValue(key: string): string
+  +SetValue(key: string, value: string): void
+}
+class ConfigService
+class ClassicConfigService {
+  {static} +Instance(): ClassicConfigService
+}
+class LazyConfigService {
+  {static} +Instance(): LazyConfigService
+}
+class ConsoleSink
+class FileSink
+class SqliteSink
+class W3cLogParser
+
+Program ..> ProcessingOptions : загружает профиль
+Program ..> CompositionRoot : Build
+Program ..> ServiceProvider : один запрос LogProcessor
+CompositionRoot ..> ProcessingOptions : выбирает регистрации
+CompositionRoot ..> SinkRegistry : выбирает фабрику
+CompositionRoot ..> ServiceProvider : строит
+ServiceProvider ..> ConfigService : один на контейнер
+ServiceProvider ..> LogProcessor : внедряет зависимости
+LogProcessor --> ILogParser
+LogProcessor --> SeverityFilter
+LogProcessor --> LogFormatter
+LogProcessor --> ILogSink
+SeverityFilter ..> IConfigService : конструктор
+LogFormatter ..> IConfigService : конструктор
+ConfigService ..|> IConfigService
+ClassicConfigService ..|> IConfigService
+LazyConfigService ..|> IConfigService
+W3cLogParser ..|> ILogParser
+ConsoleSink ..|> ILogSink
+FileSink ..|> ILogSink
+SqliteSink ..|> ILogSink
+@enduml
