@@ -1,6 +1,6 @@
 namespace LogHub;
 
-public sealed class SeverityFilter(string minimum)
+public sealed class SeverityFilter(string minimum) : ILogFilter
 {
     public SeverityFilter(IConfigService config) : this(config.GetValue("minSeverity")) { }
 

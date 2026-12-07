@@ -24,8 +24,15 @@ public static class Program
         var importer = CompositionRoot.CreateImporter(options.Source, args[0]);
         using var provider = CompositionRoot.Build(options);
         var processor = provider.GetRequiredService<LogProcessor>();
-        var counts = processor.Process(importer);
-        Console.WriteLine($"Записано: {counts.Written}, пропущено: {counts.Skipped}");
+        var mediator = CompositionRoot.CreateMediator(options);
+        var result = processor.ProcessEntries(mediator.Route(importer));
+        Console.WriteLine($"Записано: {result.Counts.Written}, пропущено: {result.Counts.Skipped}");
+        if (options.Get("pipelineDetails", "false") == "true")
+        {
+            Console.WriteLine($"Типы: simple={result.Simple}, exception={result.Exceptions}, metric={result.Metrics}");
+            Console.WriteLine($"События: processed={result.ProcessedEvents}, critical={result.CriticalAlerts}, errors={result.ObserverFailures}");
+            Console.WriteLine($"Поток: paused={mediator.Pauses}, resumed={mediator.Resumes}");
+        }
         return 0;
     }
 }

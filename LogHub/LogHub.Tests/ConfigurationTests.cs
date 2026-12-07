@@ -84,7 +84,7 @@ public sealed class ConfigurationTests
         IConfigService config = new ConfigService();
         config.SetValue("minSeverity", "Warning");
         config.SetValue("format", "csv");
-        var entry = new LogEntry(DateTime.UnixEpoch, "Info", "started");
+        var entry = new SimpleLogEntry(DateTime.UnixEpoch, "Info", "started");
 
         Assert.IsFalse(new SeverityFilter(config).Allows(entry));
         StringAssert.EndsWith(new LogFormatter(config).Format(entry), ";Info;started");

@@ -47,7 +47,7 @@ public sealed class LogProcessingTests
         var registry = new SinkRegistry([new RecordingFactory("left", left), new RecordingFactory("right", right)]);
         var sink = registry.Open(ProcessingOptions.Parse(["sink=right"]));
 
-        sink.Write(new LogEntry(DateTime.UnixEpoch, "Info", "test"), "delivered");
+        sink.Write(new SimpleLogEntry(DateTime.UnixEpoch, "Info", "test"), "delivered");
 
         Assert.IsEmpty(left.Output);
         CollectionAssert.AreEqual(new[] { "delivered" }, right.Output);

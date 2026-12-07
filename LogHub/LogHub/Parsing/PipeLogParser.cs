@@ -13,6 +13,6 @@ public sealed class PipeLogParser : ILogParser
             return default;
         }
 
-        return new(new LogEntry(timestamp, fields[1].Trim(), fields[2].Trim()));
+        return new(new SimpleLogEntry(timestamp, fields[1].Trim(), fields[2].Trim()));
     }
 }

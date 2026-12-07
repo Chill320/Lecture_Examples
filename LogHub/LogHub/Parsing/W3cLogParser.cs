@@ -45,8 +45,24 @@ public sealed class W3cLogParser : ILogParser
         }
 
         var severity = status >= 500 ? "Error" : status >= 400 ? "Warning" : "Info";
+        if (fields.GetValueOrDefault("log-level") is "Debug" or "Info" or "Warning" or "Error" or "Critical")
+        {
+            severity = fields["log-level"];
+        }
+
         var message = FormattableString.Invariant($"{fields["cs-method"]} {fields["cs-uri-stem"]} {status}");
-        return new(new LogEntry(timestamp, severity, message, fields));
+        var stack = fields.GetValueOrDefault("stack-trace");
+        LogEntry? entry = fields.GetValueOrDefault("log-kind", "-") switch
+        {
+            "-" or "simple" => new SimpleLogEntry(timestamp, severity, message, fields),
+            "exception" when !string.IsNullOrEmpty(stack) && stack != "-" =>
+                new ExceptionLogEntry(timestamp, severity, message, stack, fields),
+            "metric" when double.TryParse(fields.GetValueOrDefault("metric-value"), NumberStyles.Float,
+                CultureInfo.InvariantCulture, out var value) && double.IsFinite(value) =>
+                new MetricLogEntry(timestamp, severity, message, value, fields),
+            _ => null,
+        };
+        return new(entry);
     }
 
     private static string[] SplitFields(string line) =>
