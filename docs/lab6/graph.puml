@@ -1,0 +1,40 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+title LogHub — обход зависимостей
+class ServiceGraph {
+  +Connect(service, dependency)
+  +DepthFirst(root) : IEnumerable<Node>
+  +BreadthFirst(root) : IEnumerable<Node>
+  +DepthFirstManual(root) : IEnumerable<Node>
+  +BreadthFirstManual(root) : IEnumerable<Node>
+  +FindCycle() : IReadOnlyList<Node>
+}
+class Node {
+  +Name : string
+}
+class ManualTraversal {
+  +GetEnumerator() : IEnumerator<Node>
+}
+class Enumerator {
+  +Current : Node
+  +MoveNext() : bool
+  +Reset()
+  +Dispose()
+}
+class Traversal {
+  -pending : LinkedList<Node>
+  -visited : HashSet<Node>
+  +Next() : Node?
+}
+interface "IEnumerable<Node>" as Sequence
+interface "IEnumerator<Node>" as Cursor
+ServiceGraph o-- Node : список смежности
+ServiceGraph ..> ManualTraversal : ручной обход
+ServiceGraph ..> Traversal : yield-обход
+Sequence <|.. ManualTraversal
+Cursor <|.. Enumerator
+ManualTraversal ..> Enumerator : создаёт
+Enumerator *-- Traversal : состояние
+Traversal ..> Node
+@enduml

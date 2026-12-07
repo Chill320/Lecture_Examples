@@ -1,0 +1,66 @@
+#Software: Lab7 synthetic W3C source
+#Version: 1.0
+#Date: 2026-12-07 11:00:00
+#Fields: date time cs-method cs-uri-stem sc-status log-kind log-level stack-trace metric-value
+2026-12-07 11:00:00 GET /service/0 503 exception Critical Service.Process>Program.Main -
+2026-12-07 11:00:00 GET /service/0 503 exception Critical Service.Process>Program.Main -
+2026-12-07 11:00:01 GET /service/1 200 metric Info - 1.5
+2026-12-07 11:00:02 GET /service/2 200 simple Info - -
+2026-12-07 11:00:03 GET /service/3 200 simple Info - -
+2026-12-07 11:00:04 GET /service/4 200 simple Info - -
+2026-12-07 11:00:05 GET /service/5 200 simple Info - -
+2026-12-07 11:00:06 GET /service/6 200 simple Info - -
+2026-12-07 11:00:07 GET /service/7 200 simple Info - -
+2026-12-07 11:00:08 GET /service/8 200 simple Info - -
+2026-12-07 11:00:09 GET /service/9 200 simple Info - -
+2026-12-07 11:00:10 GET /service/10 503 exception Error Service.Process>Program.Main -
+2026-12-07 11:00:11 GET /service/11 200 metric Info - 11.5
+2026-12-07 11:00:12 GET /service/12 200 simple Info - -
+2026-12-07 11:00:13 GET /service/13 200 simple Info - -
+2026-12-07 11:00:14 GET /service/14 200 simple Info - -
+2026-12-07 11:00:15 GET /service/15 200 simple Info - -
+2026-12-07 11:00:16 GET /service/16 200 simple Info - -
+2026-12-07 11:00:17 GET /service/17 200 simple Info - -
+2026-12-07 11:00:18 GET /service/18 200 simple Info - -
+2026-12-07 11:00:19 GET /service/19 200 simple Info - -
+2026-12-07 11:00:20 GET /service/20 503 exception Error Service.Process>Program.Main -
+2026-12-07 11:00:21 GET /service/21 200 metric Info - 21.5
+2026-12-07 11:00:22 GET /service/22 200 simple Info - -
+2026-12-07 11:00:23 GET /service/23 200 simple Info - -
+2026-12-07 11:00:24 GET /service/24 200 simple Info - -
+2026-12-07 11:00:25 GET /service/25 200 simple Info - -
+2026-12-07 11:00:26 GET /service/26 200 simple Info - -
+2026-12-07 11:00:27 GET /service/27 200 simple Info - -
+#Fields: cs-uri-stem date cs-method sc-status time log-level metric-value stack-trace log-kind
+/service/28 2026-12-07 GET 200 11:00:28 Info - - simple
+/service/29 2026-12-07 GET 200 11:00:29 Info - - simple
+/service/30 2026-12-07 GET 503 11:00:30 Error - Service.Process>Program.Main exception
+/service/31 2026-12-07 GET 200 11:00:31 Info 31.5 - metric
+/service/32 2026-12-07 GET 200 11:00:32 Info - - simple
+/service/33 2026-12-07 GET 200 11:00:33 Info - - simple
+/service/34 2026-12-07 GET 200 11:00:34 Info - - simple
+/service/35 2026-12-07 GET 200 11:00:35 Info - - simple
+/service/36 2026-12-07 GET 200 11:00:36 Info - - simple
+/service/37 2026-12-07 GET 200 11:00:37 Info - - simple
+/service/38 2026-12-07 GET 200 11:00:38 Info - - simple
+/service/39 2026-12-07 GET 200 11:00:39 Info - - simple
+/service/40 2026-12-07 GET 503 11:00:40 Error - Service.Process>Program.Main exception
+/service/41 2026-12-07 GET 200 11:00:41 Info 41.5 - metric
+/service/42 2026-12-07 GET 200 11:00:42 Info - - simple
+/service/43 2026-12-07 GET 200 11:00:43 Info - - simple
+/service/44 2026-12-07 GET 200 11:00:44 Info - - simple
+/service/45 2026-12-07 GET 200 11:00:45 Info - - simple
+/service/46 2026-12-07 GET 200 11:00:46 Info - - simple
+/service/47 2026-12-07 GET 200 11:00:47 Info - - simple
+/service/48 2026-12-07 GET 200 11:00:48 Info - - simple
+/service/49 2026-12-07 GET 200 11:00:49 Info - - simple
+/service/50 2026-12-07 GET 503 11:00:50 Error - Service.Process>Program.Main exception
+/service/51 2026-12-07 GET 200 11:00:51 Info 51.5 - metric
+/service/52 2026-12-07 GET 200 11:00:52 Info - - simple
+/service/53 2026-12-07 GET 200 11:00:53 Info - - simple
+/service/54 2026-12-07 GET 200 11:00:54 Info - - simple
+/debug 2026-12-07 GET 200 11:01:00 Debug - - simple
+/old 2026-12-06 GET 200 11:00:00 Info - - simple
+/metric-bad 2026-12-07 GET 200 11:01:01 Info abc - metric
+/http-bad 2026-12-07 GET 680 11:01:02 Info - - simple
+malformed record

@@ -1,0 +1,63 @@
+@startuml
+title После рефакторинга
+skinparam classAttributeIconSize 0
+class Program
+class ProcessingOptions
+class LogProcessor {
+  +Process(lines) : ProcessingCounts
+}
+class LogEntry <<record>>
+class ParsedLine <<record struct>>
+class ProcessingCounts <<record struct>>
+class SeverityFilter
+class LogFormatter
+interface ILogParser {
+  +Parse(line) : ParsedLine
+}
+class PipeLogParser
+class W3cLogParser
+interface ILogSink {
+  +Write(entry, rendered)
+}
+class SinkRegistry
+interface ILogSinkFactory {
+  +Name : string
+  +Create(options) : ILogSink
+}
+class ConsoleSinkFactory
+class SqliteSinkFactory
+class FileSinkFactory
+class LegacyDatabaseSinkFactory
+class ConsoleSink
+class SqliteSink
+class FileSink
+class LegacyDatabaseSink
+Program ..> ProcessingOptions : читает конфигурацию
+Program ..> SinkRegistry : выбирает приёмник
+Program ..> LogProcessor : передаёт строки
+LogProcessor --> ILogParser
+LogProcessor --> SeverityFilter
+LogProcessor --> LogFormatter
+LogProcessor --> ILogSink
+LogProcessor ..> ProcessingCounts
+ILogParser ..> ParsedLine
+ParsedLine --> LogEntry
+ILogSink ..> LogEntry
+ILogParser <|.. PipeLogParser
+ILogParser <|.. W3cLogParser
+SinkRegistry --> ILogSinkFactory
+ILogSinkFactory ..> ProcessingOptions
+ILogSinkFactory ..> ILogSink : создаёт
+ILogSinkFactory <|.. ConsoleSinkFactory
+ILogSinkFactory <|.. SqliteSinkFactory
+ILogSinkFactory <|.. FileSinkFactory
+ILogSinkFactory <|.. LegacyDatabaseSinkFactory
+ConsoleSinkFactory ..> ConsoleSink : создаёт
+SqliteSinkFactory ..> SqliteSink : создаёт
+FileSinkFactory ..> FileSink : создаёт
+LegacyDatabaseSinkFactory ..> LegacyDatabaseSink : создаёт
+ILogSink <|.. ConsoleSink
+ILogSink <|.. SqliteSink
+ILogSink <|.. FileSink
+ILogSink <|.. LegacyDatabaseSink
+@enduml
