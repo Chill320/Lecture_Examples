@@ -1,0 +1,80 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+hide empty members
+left to right direction
+
+interface ILogImporter
+class ImportMediator {
+  Route(importer)
+  Pauses
+  Resumes
+}
+class LogProcessor
+interface ILogSink
+ILogImporter <-- ImportMediator : enumerates
+ImportMediator ..> LogProcessor : stream wired by Program
+LogProcessor --> ILogSink : writes
+
+package Filters {
+  class FilterChain
+  interface ILogFilter
+  class SeverityFilter
+  class AgeFilter
+  class DuplicateFilter
+  FilterChain o-- ILogFilter : ordered links
+  ILogFilter <|.. SeverityFilter
+  ILogFilter <|.. AgeFilter
+  ILogFilter <|.. DuplicateFilter
+}
+LogProcessor --> FilterChain : accepts or skips
+
+package Visitors {
+  abstract class LogEntry {
+    {abstract} Accept(visitor)
+  }
+  class SimpleLogEntry {
+    Accept(visitor)
+  }
+  class ExceptionLogEntry {
+    StackTrace
+    Accept(visitor)
+  }
+  class MetricLogEntry {
+    Value
+    Accept(visitor)
+  }
+  interface ILogEntryVisitor {
+    Visit(SimpleLogEntry)
+    Visit(ExceptionLogEntry)
+    Visit(MetricLogEntry)
+  }
+  class TextFormattingVisitor
+  class StatisticsVisitor
+  LogEntry <|-- SimpleLogEntry
+  LogEntry <|-- ExceptionLogEntry
+  LogEntry <|-- MetricLogEntry
+  LogEntry ..> ILogEntryVisitor
+  ILogEntryVisitor <|.. TextFormattingVisitor
+  ILogEntryVisitor <|.. StatisticsVisitor
+}
+LogProcessor ..> LogEntry : Accept twice
+
+package Notifications {
+  class PipelineNotifications {
+    SubscribePush(action) : IDisposable
+    SubscribePull(action) : IDisposable
+    Publish(notification) : int
+  }
+  class ProcessedLog
+  class ProcessingObservers {
+    Count(notification)
+    Alert(notification)
+    Write(notification)
+  }
+  PipelineNotifications ..> ProcessedLog
+  ProcessingObservers ..> ProcessedLog
+}
+LogProcessor --> PipelineNotifications : after sink succeeds
+LogProcessor ..> ProcessingObservers : subscribes handlers
+@enduml
